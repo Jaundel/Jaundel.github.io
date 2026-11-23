@@ -67,3 +67,8 @@ figcaption .src{display:block;margin-top:6px;color:#8b9198;font-size:12.5px}
   .lead{font-size:17px}
 }
 .chart-img{display:block;width:100%;height:auto}
+
+/* Mirror World grids: a strip without row labels, 16:9 camera frames, and images at their own aspect */
+.grid.norow{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+.grid.w169 img{aspect-ratio:16 / 9}
+.grid.native img{aspect-ratio:auto}

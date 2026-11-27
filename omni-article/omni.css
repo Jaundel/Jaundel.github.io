@@ -72,3 +72,22 @@ figcaption .src{display:block;margin-top:6px;color:#8b9198;font-size:12.5px}
 .grid.norow{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
 .grid.w169 img{aspect-ratio:16 / 9}
 .grid.native img{aspect-ratio:auto}
+
+/* Mirror World: the four cameras beside the new view, camera colours, enlarged regions, video */
+.rigview{display:grid;grid-template-columns:1.08fr 1fr;gap:14px;align-items:stretch;font:400 12.5px/1.4 var(--article-sans);color:var(--article-muted)}
+.rigview .colhead{grid-column:1 / -1;padding-bottom:6px;font-weight:500;color:var(--article-ink)}
+.rig-cams{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
+.rig-cell img{aspect-ratio:16 / 9;object-fit:cover;border-radius:4px}
+.rig-cell span{display:block;padding:4px 0 2px}
+.rig-new{display:flex;flex-direction:column}
+.rig-new img{flex:1;min-height:0;object-fit:cover;border-radius:4px}
+.cam{display:inline-block;width:.72em;height:.72em;border-radius:2px;margin-right:.4em;vertical-align:baseline}
+.cam.c0{background:#3f8fe0}.cam.c1{background:#2fae66}.cam.c2{background:#d9a12b}.cam.c3{background:#dc4e4e}
+figcaption .cam{margin-left:.5em}
+.grid .rowhead .note b{display:inline;font-weight:500}
+.grid-below,.chart-below{margin-top:18px}
+.fig-media video{background:#0b0d10}
+@media (max-width:700px){
+  .rigview{grid-template-columns:1fr}
+  .rig-new img{flex:none}
+}

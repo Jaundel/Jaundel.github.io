@@ -8,11 +8,12 @@
 }
 
 .site-nav {
+  width: min(1180px, calc(100vw - 48px));
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: start;
   min-height: 78px;
-  padding-top: 15px;
+  padding-top: 32px;
   box-sizing: border-box;
   font-family: "Poppins", sans-serif;
   font-size: 13px;

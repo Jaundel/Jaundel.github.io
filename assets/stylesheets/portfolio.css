@@ -25,7 +25,7 @@ body.portfolio-site {
   line-height: 1.15;
   font-weight: 400;
   letter-spacing: 0;
-  margin: 0 0 82px;
+  margin: 0 0 36px;
 }
 
 .page-title {
@@ -41,17 +41,10 @@ body.portfolio-site {
   font-family: "Poppins", sans-serif;
   font-size: 19px;
   line-height: 1.7;
-  font-weight: 400;
+  font-weight: 300;
+  color: #4c4747;
+  text-wrap: pretty;
   margin: 0 0 42px;
-}
-
-.home-copy p.emphasis {
-  font-family: "Charter", serif;
-  font-size: 20px;
-  font-style: italic;
-  line-height: 1.55;
-  margin-top: 28px;
-  margin-bottom: 54px;
 }
 
 .read-more {
@@ -89,7 +82,7 @@ body.portfolio-site {
 }
 
 .page-main {
-  padding: 0 0 96px;
+  padding: 40px 0 15px;
 }
 
 .page-title {
@@ -210,12 +203,30 @@ body.portfolio-site {
 
 .about-grid {
   display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 0 68px;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr) 280px;
+  grid-template-areas:
+    "about  about  photo"
+    "edu    skills skills"
+    "exp    exp    exp"
+    "contact contact contact";
+  gap: 0 64px;
+}
+
+.about-grid > section:first-child { grid-area: about; }
+.about-grid > aside { display: contents; }
+.about-grid > aside > .about-portrait-frame { grid-area: photo; }
+.about-grid > aside > div:nth-of-type(1) { grid-area: edu; }
+.about-grid > aside > div:nth-of-type(2) { grid-area: skills; }
+.about-grid > .experience-section { grid-area: exp; }
+.about-grid > .contact-strip { grid-area: contact; }
+
+.about-grid > aside .about-section p,
+.about-grid > aside .about-section li {
+  font-size: 14px;
 }
 
 .about-section {
-  margin-bottom: 14px;
+  margin-bottom: 48px;
 }
 
 .about-section h1,
@@ -240,6 +251,10 @@ body.portfolio-site {
   line-height: 1.65;
 }
 
+.about-intro-wrap p + p {
+  margin-top: 1em;
+}
+
 .about-section ul {
   margin: 0;
   padding-left: 18px;
@@ -250,10 +265,12 @@ body.portfolio-site {
 }
 
 .about-intro-wrap {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 180px;
-  gap: 28px;
-  align-items: flex-start;
+  max-width: 36em;
+}
+
+.about-section .about-intro-wrap p {
+  font-size: 16px;
+  line-height: 1.75;
 }
 
 .about-intro-wrap > div {
@@ -261,16 +278,18 @@ body.portfolio-site {
 }
 
 .about-portrait-frame {
-  width: 180px;
-  height: 220px;
+  width: 100%;
+  aspect-ratio: 4 / 5;
   display: block;
   overflow: hidden;
   border-radius: 3px;
+  margin: 19px 0 0;
+  align-self: start;
 }
 
 .about-portrait {
-  width: 180px;
-  height: 220px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: 44% 42%;
   transform: scale(1.25);
@@ -536,11 +555,17 @@ footer p {
 }
 
 .work-copy h2 {
-  margin: 0 0 12px;
+  margin: 0 0 4px;
+  padding-bottom: 0;
   font-family: "Poppins", sans-serif;
-  font-size: 23px;
-  font-weight: 300;
-  line-height: 1.25;
+  font-size: 15pt;
+  font-weight: 400;
+  line-height: 20pt;
+  text-wrap: pretty;
+}
+
+.work-copy h2 a {
+  font: inherit;
 }
 
 .work-copy h2 a,
@@ -558,16 +583,48 @@ footer p {
 .work-copy p {
   margin: 0 0 10px;
   font-family: "Poppins", sans-serif;
-  font-size: 22px;
+  font-size: 13pt;
   font-weight: 200;
-  line-height: 1.45;
+  line-height: 18pt;
   color: #4c4747;
+  text-wrap: pretty;
+}
+
+/* Hand-set line breaks tuned for the full 678px column. */
+.rag {
+  display: none;
+}
+
+@media screen and (min-width: 1130px) {
+  .rag {
+    display: inline;
+  }
 }
 
 .work-copy .authors,
 .work-copy .venue,
 .work-copy .work-links {
   color: #6b96ff;
+}
+
+.work-copy .authors,
+.work-copy .venue {
+  font-size: 11pt;
+  line-height: 15pt;
+}
+
+.work-copy .authors {
+  margin-bottom: 2px;
+}
+
+.work-copy .venue {
+  margin-bottom: 16px;
+}
+
+.work-copy .work-links,
+.work-copy .work-links a {
+  font-size: 11pt;
+  line-height: 15pt;
 }
 
 .work-copy .work-links {
@@ -651,11 +708,6 @@ footer p {
     margin-bottom: 26px;
   }
 
-  .home-copy p.emphasis {
-    margin-top: 0;
-    margin-bottom: 32px;
-  }
-
   .page-title {
     margin-bottom: 54px;
   }
@@ -672,7 +724,13 @@ footer p {
 
   .about-grid {
     grid-template-columns: 1fr;
+    grid-template-areas: "about" "photo" "edu" "skills" "exp" "contact";
     gap: 18px;
+  }
+
+  .about-grid > aside > .about-portrait-frame {
+    width: 240px;
+    margin-bottom: 32px;
   }
 
   .works-shell {
@@ -724,8 +782,7 @@ footer p {
     font-size: 28px;
   }
 
-  .home-copy p,
-  .home-copy p.emphasis {
+  .home-copy p {
     font-size: 18px;
   }
 
@@ -760,5 +817,79 @@ footer p {
 
   .work-copy p {
     font-size: 18px;
+  }
+}
+
+/* About page type scale, matched to the project cards. */
+.about-grid h1,
+.about-grid h2 {
+  font-size: 19pt;
+  line-height: 24pt;
+  font-weight: 400;
+}
+
+.about-grid h3 {
+  font-size: 15pt;
+  line-height: 20pt;
+  font-weight: 400;
+  margin-bottom: 4px;
+}
+
+.about-grid .about-section p,
+.about-grid .about-section li,
+.about-grid > aside .about-section p,
+.about-grid > aside .about-section li,
+.about-section .about-intro-wrap p {
+  font-size: 13pt;
+  line-height: 18pt;
+  font-weight: 200;
+  color: #4c4747;
+}
+
+.about-grid > aside .about-section h3 + p,
+.about-grid .about-section p.muted {
+  font-size: 11pt;
+  line-height: 15pt;
+  margin-bottom: 10px;
+}
+
+.about-grid .contact-strip a {
+  font-size: 11pt;
+  line-height: 15pt;
+  font-weight: 200;
+}
+
+.about-grid h3 {
+  text-wrap: pretty;
+}
+
+.about-grid .experience-pair {
+  gap: 64px;
+}
+
+.about-grid .experience-entry {
+  grid-template-columns: minmax(0, 1fr) 150px;
+  gap: 24px;
+}
+
+.about-grid .experience-photo {
+  width: 150px;
+  height: 190px;
+}
+
+.about-grid .about-section h1,
+.about-grid .about-section h2 {
+  padding-bottom: 0;
+  margin-bottom: 14px;
+}
+
+.about-grid h3 {
+  padding: 0;
+}
+
+/* The home column only reaches its full width at 1228px. */
+@media screen and (max-width: 1227px) {
+  .home-copy .rag {
+    display: none;
   }
 }
